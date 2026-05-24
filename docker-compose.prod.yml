@@ -1,0 +1,63 @@
+services:
+  airu-web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: airu-web
+    restart: unless-stopped
+    expose:
+      - "8000"
+    environment:
+      - AIRU_WEB_HOST=0.0.0.0
+      - AIRU_WEB_PORT=8000
+      - AIRU_DATA_DIR=/data
+      - AIRU_WEB_ALLOWED_ORIGINS=${AIRU_WEB_ALLOWED_ORIGINS}
+      - AIRU_WEB_API_KEY=${AIRU_WEB_API_KEY}
+      - AIRU_WEB_SESSION_TTL_SECONDS=${AIRU_WEB_SESSION_TTL_SECONDS:-1800}
+      - AIRU_LLM_PROVIDER=${AIRU_LLM_PROVIDER:-openai_compatible}
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5:7b-instruct}
+      - OLLAMA_TEMPERATURE=${OLLAMA_TEMPERATURE:-0.2}
+      - OLLAMA_TOP_P=${OLLAMA_TOP_P:-0.9}
+      - OPENAI_COMPAT_BASE_URL=${OPENAI_COMPAT_BASE_URL:-https://openrouter.ai/api/v1}
+      - OPENAI_COMPAT_MODEL=${OPENAI_COMPAT_MODEL:-openai/gpt-4.1-mini}
+      - OPENAI_COMPAT_API_KEY=${OPENAI_COMPAT_API_KEY}
+      - OPENAI_COMPAT_HTTP_REFERER=${OPENAI_COMPAT_HTTP_REFERER}
+      - OPENAI_COMPAT_APP_TITLE=${OPENAI_COMPAT_APP_TITLE:-AIRU}
+      - AIRU_UNIFIED_MEMORY_ENABLED=${AIRU_UNIFIED_MEMORY_ENABLED:-1}
+      - AIRU_UNIFIED_MEMORY_TOP_K=${AIRU_UNIFIED_MEMORY_TOP_K:-4}
+      - AIRU_UNIFIED_MEMORY_TAIL=${AIRU_UNIFIED_MEMORY_TAIL:-5000}
+      - AIRU_UNIFIED_MEMORY_MAX_CHARS=${AIRU_UNIFIED_MEMORY_MAX_CHARS:-700}
+      - AIRU_PUBLIC_BASE_URL=${AIRU_PUBLIC_BASE_URL}
+      - AIRU_GOOGLE_CLIENT_ID=${AIRU_GOOGLE_CLIENT_ID}
+      - AIRU_GOOGLE_CLIENT_SECRET=${AIRU_GOOGLE_CLIENT_SECRET}
+      - AIRU_APPLE_CLIENT_ID=${AIRU_APPLE_CLIENT_ID}
+      - AIRU_APPLE_TEAM_ID=${AIRU_APPLE_TEAM_ID}
+      - AIRU_APPLE_KEY_ID=${AIRU_APPLE_KEY_ID}
+      - AIRU_APPLE_PRIVATE_KEY=${AIRU_APPLE_PRIVATE_KEY}
+      - AIRU_GITHUB_CLIENT_ID=${AIRU_GITHUB_CLIENT_ID}
+      - AIRU_GITHUB_CLIENT_SECRET=${AIRU_GITHUB_CLIENT_SECRET}
+    volumes:
+      - airu_data:/data
+
+  caddy:
+    image: caddy:2.8
+    container_name: airu-caddy
+    restart: unless-stopped
+    depends_on:
+      - airu-web
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - AIRU_DOMAIN=${AIRU_DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  airu_data:
+  caddy_data:
+  caddy_config:
+

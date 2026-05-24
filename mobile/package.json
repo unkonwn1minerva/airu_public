@@ -1,0 +1,20 @@
+{
+  "name": "airu-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AIRU mobile wrapper app (Capacitor)",
+  "scripts": {
+    "sync:web": "npx cap sync",
+    "open:android": "npx cap open android",
+    "open:ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.1.1",
+    "@capacitor/core": "^7.1.1",
+    "@capacitor/ios": "^7.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.1.1"
+  }
+}
+

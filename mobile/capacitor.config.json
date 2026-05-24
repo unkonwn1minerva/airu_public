@@ -1,0 +1,10 @@
+{
+  "appId": "com.airu.voiceedition",
+  "appName": "AIRU Voice",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "url": "https://airu.com",
+    "cleartext": false
+  }
+}

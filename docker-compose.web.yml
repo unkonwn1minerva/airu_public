@@ -1,0 +1,22 @@
+services:
+  airu-web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: airu-web
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5:7b-instruct}
+      - OLLAMA_TEMPERATURE=${OLLAMA_TEMPERATURE:-0.2}
+      - OLLAMA_TOP_P=${OLLAMA_TOP_P:-0.9}
+      - AIRU_WEB_HOST=0.0.0.0
+      - AIRU_WEB_PORT=8000
+      - AIRU_WEB_ALLOWED_ORIGINS=${AIRU_WEB_ALLOWED_ORIGINS:-*}
+      - AIRU_WEB_API_KEY=${AIRU_WEB_API_KEY:-}
+      - AIRU_WEB_SESSION_TTL_SECONDS=${AIRU_WEB_SESSION_TTL_SECONDS:-1800}
+      - AIRU_DATA_DIR=/data
+    volumes:
+      - ./logs:/data/logs
+

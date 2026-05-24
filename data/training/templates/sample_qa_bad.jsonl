@@ -1,0 +1,21 @@
+{
+  "id": "train_bad_001",
+  "source": "manual",
+  "category": "factual_basic",
+  "input": "대한민국 수도 서울 한국 수도 서울 맞지? 대한민국 수도가 어디야 서울 맞지?",
+  "answer": "대한민국 수도 서울 서울 서울. 한국 수도 서울. 수도는 서울이야.",
+  "language": "ko",
+  "tags": ["capital", "korea", "keyword_stuffing"],
+  "notes": "본문에 키워드를 과도하게 반복한 나쁜 예시"
+}
+
+{
+  "id": "train_bad_002",
+  "source": "manual",
+  "category": "mixed_intent",
+  "input": "대한민국 수도가 어디야 그리고 미국 대통령은 누구고 지금 날씨도 알려주고 영어로도 말해줘",
+  "answer": "대한민국 수도는 서울이고 미국 대통령은 누구고 날씨도 알려주고 영어도 해줄 수 있어.",
+  "language": "ko",
+  "tags": ["mixed_intent", "noisy"],
+  "notes": "질문 하나에 의도가 너무 많이 섞여 있어서 초기 학습용으로 부적합"
+}

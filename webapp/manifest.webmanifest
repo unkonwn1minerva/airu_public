@@ -1,0 +1,10 @@
+{
+  "name": "AIRU.com",
+  "short_name": "AIRU",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f1115",
+  "theme_color": "#0f1115",
+  "description": "AIRU official chat web app",
+  "icons": []
+}

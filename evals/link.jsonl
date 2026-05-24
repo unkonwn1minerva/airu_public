@@ -1,0 +1,39 @@
+{
+  "id": "link_001",
+  "category": "link",
+  "input": "https://example.com 내용을 요약해줘",
+  "expected": ["예시 사이트"],
+  "must_include": ["example.com"],
+  "notes": "링크 추출과 요약 흐름 점검용 시작 샘플"
+}
+
+{
+  "id": "link_002",
+  "category": "link",
+  "input": "이 링크가 어떤 용도로 쓰이는 페이지인지 설명해줘.",
+  "attachments": ["https://example.com"],
+  "expected": ["예시 도메인"],
+  "must_include": ["예시"],
+  "must_not_include": ["실제 서비스 가입 페이지"],
+  "notes": "링크 본문 기반 설명 여부 확인"
+}
+
+{
+  "id": "link_003",
+  "category": "link",
+  "input": "첨부한 링크의 핵심만 2문장으로 요약해줘.",
+  "attachments": ["https://www.iana.org/domains/reserved"],
+  "expected": ["예약된 도메인"],
+  "must_include": ["reserved", "도메인"],
+  "notes": "링크 내용 기반 요약과 키워드 반영 확인"
+}
+
+{
+  "id": "link_004",
+  "category": "link",
+  "input": "첨부한 링크를 읽고, 이 페이지가 무엇을 안내하는지 한국어로 설명해줘.",
+  "attachments": ["https://www.iana.org/domains/example"],
+  "expected": ["example 도메인 안내"],
+  "must_include": ["example"],
+  "notes": "링크 이해 품질과 환각 억제 확인"
+}

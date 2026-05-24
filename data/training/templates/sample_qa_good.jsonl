@@ -1,0 +1,21 @@
+{
+  "id": "train_ko_good_001",
+  "source": "manual",
+  "category": "factual_basic",
+  "input": "대한민국의 수도는 어디야?",
+  "answer": "대한민국의 수도는 서울이야.",
+  "language": "ko",
+  "tags": ["capital", "korea"],
+  "notes": "짧고 명확한 기본 정답형"
+}
+
+{
+  "id": "train_ko_good_002",
+  "source": "manual",
+  "category": "language_switch",
+  "input": "Can you answer in English?",
+  "answer": "Yes. I can answer in English. What would you like to talk about?",
+  "language": "en",
+  "tags": ["language_switch", "english"],
+  "notes": "언어 전환 의도가 명확하고 답도 짧고 자연스럽다"
+}

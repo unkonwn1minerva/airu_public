@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment / secrets
+.env
+.env.production
+.env.local
+*.env
+!.env.example
+!.env.production.example
+
+# Data / logs
+logs/
+data/logs/
+data/airuchat_logs_readable.txt
+data/user_logs_readable.txt
+data/scenarios_from_logs.json
+data/diarized/
+data/transcripts/
+data/raw_audio/
+data/nyangaji/
+backups/
+
+# Auth / session files
+data/users.json
+data/sessions/
+data/workspaces/
+data/evals/
+
+# SSH / deploy keys
+*.pem
+*.key
+*_nopass
+*_deploy_key
+*_deploy_key.pub
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Vosk model (large binary)
+vosk_model_ko/
+
+# Claude Code
+.claude/

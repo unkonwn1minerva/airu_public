@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIRU 평가 참여</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="survey-shell">
+    <section class="survey-hero">
+      <p class="survey-kicker">AIRU EVAL</p>
+      <h1>평가 문제 제보</h1>
+      <p id="surveyDescription" class="survey-description">
+        AIRU 품질 개선을 위해 평가 문제 후보를 자동으로 수집합니다.
+      </p>
+      <div id="surveyStats" class="survey-stats"></div>
+    </section>
+
+    <section class="survey-card">
+      <form id="evalSurveyForm" class="survey-form">
+        <div class="survey-grid two">
+          <label class="survey-field">
+            <span>응답자 이름 또는 닉네임</span>
+            <input id="respondentInput" name="respondent" type="text" placeholder="선택 입력" />
+          </label>
+
+          <label class="survey-field">
+            <span>문제 유형</span>
+            <select id="categorySelect" name="category" required></select>
+          </label>
+        </div>
+
+        <label class="survey-field">
+          <span>이 문제를 넣고 싶은 이유</span>
+          <textarea id="intentInput" name="intent" rows="3" placeholder="왜 중요한 문제인지 적어 주세요"></textarea>
+        </label>
+
+        <label class="survey-field">
+          <span>이전 대화 맥락</span>
+          <textarea id="historyInput" name="history_text" rows="6" placeholder="user: ...&#10;assistant: ..."></textarea>
+          <small id="historyHint" class="survey-hint"></small>
+        </label>
+
+        <label class="survey-field">
+          <span>AIRU에게 실제로 던질 질문</span>
+          <textarea id="promptInput" name="prompt" rows="4" required placeholder="예: 대한민국의 수도는 어디야?"></textarea>
+        </label>
+
+        <label class="survey-field">
+          <span>좋은 답변의 핵심</span>
+          <textarea id="expectedInput" name="expected_text" rows="4" required placeholder="예: 서울이라고 답해야 함"></textarea>
+        </label>
+
+        <div class="survey-grid two">
+          <label class="survey-field">
+            <span>반드시 포함</span>
+            <textarea id="mustIncludeInput" name="must_include_text" rows="4" placeholder="쉼표 또는 줄바꿈으로 구분"></textarea>
+            <small id="mustIncludeHint" class="survey-hint"></small>
+          </label>
+
+          <label class="survey-field">
+            <span>포함 금지</span>
+            <textarea id="mustNotIncludeInput" name="must_not_include_text" rows="4" placeholder="쉼표 또는 줄바꿈으로 구분"></textarea>
+            <small id="mustNotIncludeHint" class="survey-hint"></small>
+          </label>
+        </div>
+
+        <div class="survey-grid two">
+          <label class="survey-field">
+            <span>참고 링크</span>
+            <textarea id="attachmentsInput" name="attachments_text" rows="4" placeholder="https://example.com"></textarea>
+            <small id="attachmentsHint" class="survey-hint"></small>
+          </label>
+
+          <label class="survey-field">
+            <span>참고 이미지</span>
+            <textarea id="imageRefsInput" name="image_refs_text" rows="4" placeholder="https://... 또는 파일명"></textarea>
+            <small id="imageRefsHint" class="survey-hint"></small>
+          </label>
+        </div>
+
+        <label class="survey-check">
+          <input id="consentInput" name="consent" type="checkbox" required />
+          <span>이 응답을 AIRU 평가 후보 데이터로 저장하는 것에 동의합니다.</span>
+        </label>
+
+        <div class="survey-actions">
+          <a class="top-btn" href="/">AIRU로 돌아가기</a>
+          <button id="submitSurveyBtn" type="submit" class="send-btn">제출하기</button>
+        </div>
+
+        <div id="surveyStatus" class="survey-status" hidden></div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/eval-survey.js"></script>
+</body>
+</html>

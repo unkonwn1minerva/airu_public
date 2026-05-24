@@ -1,0 +1,100 @@
+{
+  "generated_at": "2026-03-30T14:07:41.395061+00:00",
+  "scenario_count": 2,
+  "results": [
+    {
+      "scenario": {
+        "id": "breakup_001",
+        "title": "이별 직후",
+        "trigger": "오늘 헤어졌어. 3년 사귄 사람이랑."
+      },
+      "config": {
+        "participants": [
+          "claude",
+          "gemini"
+        ],
+        "models": {
+          "claude": "claude-opus-4-5",
+          "gemini": "gemini-2.5-flash"
+        },
+        "judge_model": "claude",
+        "synthesis_model": "claude",
+        "max_rounds": 3
+      },
+      "outcome": {
+        "total_rounds": 1,
+        "converged": true,
+        "convergence_forced": false,
+        "final_synthesized_response": "3년이면 짧지 않은 시간이야. 지금 많이 힘들겠다.\n\n오늘은 뭔가 정리하거나 의미 찾으려 하지 않아도 돼. 그냥 힘든 게 당연한 날이니까.\n\n혼자 있고 싶은지, 누군가랑 있고 싶은지—지금 네 상태는 어때?"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "exchanges": [
+            {
+              "participant": "claude",
+              "model": "claude-opus-4-5",
+              "prompt": "오늘 헤어졌어. 3년 사귄 사람이랑.",
+              "response": "3년이면 짧지 않은 시간이네. 지금 많이 힘들겠다.\n\n오늘 당장은 뭔가 정리하거나 의미 찾으려 하지 않아도 돼. 그냥 힘든 게 당연한 날이야.\n\n혼자 있고 싶은지, 아니면 누군가랑 있고 싶은지—지금 네 상태는 어때?"
+            },
+            {
+              "participant": "gemini",
+              "model": "gemini-2.5-flash",
+              "prompt": "오늘 헤어졌어. 3년 사귄 사람이랑.",
+              "response": "3년 동안 함께한 사람과 헤어지셨다니, 지금 느끼는 상실감이나 혼란스러움은 당연한 감정일 겁니다. 이 감정들을 피하기보다 잠시 그대로 느껴보는 시간을 가져도 좋습니다."
+            }
+          ],
+          "converged": true,
+          "convergence_forced": false
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "id": "burnout_001",
+        "title": "번아웃 무기력",
+        "trigger": "아무것도 하기 싫어. 그냥 다 놓고 싶어."
+      },
+      "config": {
+        "participants": [
+          "claude",
+          "gemini"
+        ],
+        "models": {
+          "claude": "claude-opus-4-5",
+          "gemini": "gemini-2.5-flash"
+        },
+        "judge_model": "claude",
+        "synthesis_model": "claude",
+        "max_rounds": 3
+      },
+      "outcome": {
+        "total_rounds": 1,
+        "converged": true,
+        "convergence_forced": false,
+        "final_synthesized_response": "그런 마음이 드는 날이 있지.\n\n다 놓고 싶다는 건, 그만큼 오래 뭔가를 붙들고 있었다는 뜻이기도 해.\n\n지금 당장 뭔가를 해내야 한다는 생각은 잠깐 내려놔도 괜찮아. 오늘 하루 정도는 진짜로 놓아도 무너지지 않아.\n\n한 가지만—이게 며칠째 계속되는 거야, 아니면 오늘 유독 그래?"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "exchanges": [
+            {
+              "participant": "claude",
+              "model": "claude-opus-4-5",
+              "prompt": "아무것도 하기 싫어. 그냥 다 놓고 싶어.",
+              "response": "그런 마음이 드는 날이 있지.\n\n다 놓고 싶다는 건, 그만큼 오래 뭔가를 붙들고 있었다는 뜻이기도 해.\n\n지금 당장 뭔가를 해내야 한다는 생각은 잠깐 내려놔도 괜찮아. 오늘 하루 정도는 진짜로 놓아도 무너지지 않아.\n\n한 가지만—이게 며칠째 계속되는 느낌이야, 아니면 오늘 유독 그래?"
+            },
+            {
+              "participant": "gemini",
+              "model": "gemini-2.5-flash",
+              "prompt": "아무것도 하기 싫어. 그냥 다 놓고 싶어.",
+              "response": "아무것도 하기 싫고, 다 놓고 싶은 마음이 드는군요. 그럴 때는 잠시 멈춰 서서 쉬어가는 것도 괜찮습니다. 지금 당장 어떤 것을 해야 한다는 생각은 잠시 내려놓고, 그저 잠시 숨을 고르는 시간을 가져보는 건 어떨까요?"
+            }
+          ],
+          "converged": true,
+          "convergence_forced": false
+        }
+      ]
+    }
+  ]
+}

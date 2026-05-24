@@ -1,0 +1,13 @@
+.venv
+__pycache__
+*.pyc
+logs
+backups
+dist
+build
+vosk_model_ko
+data
+.git
+.gitignore
+OllamaSetup.exe
+

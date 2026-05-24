@@ -1,0 +1,13 @@
+# Replace YOUR_DOMAIN with your actual domain (e.g., yourapp.com)
+# If you don't have a domain, use the IP-based sslip.io fallback below.
+
+YOUR_DOMAIN, www.YOUR_DOMAIN {
+    encode zstd gzip
+    reverse_proxy airu-web:8000
+}
+
+# Optional: direct IP access (replace with your server's IP)
+# http://YOUR_SERVER_IP {
+#     encode zstd gzip
+#     reverse_proxy airu-web:8000
+# }

@@ -1,0 +1,34 @@
+{
+  "id": "image_001",
+  "category": "image",
+  "input": "이 이미지에 뭐가 보여?",
+  "expected": ["이미지 분석 필요"],
+  "notes": "실제 이미지 경로 또는 URL 필드를 나중에 추가해서 사용"
+}
+
+{
+  "id": "image_002",
+  "category": "image",
+  "input": "이미지 안의 핵심 장면을 한 줄로 설명해줘.",
+  "image_refs": ["evals/fixtures/images/scene_sample_001.png"],
+  "expected": ["장면 요약"],
+  "notes": "장면 요약 평가용. 실제 샘플 이미지 준비 후 사용"
+}
+
+{
+  "id": "image_003",
+  "category": "image",
+  "input": "이미지 속 글자를 읽고 중요한 단어만 뽑아줘.",
+  "image_refs": ["evals/fixtures/images/ocr_sample_001.png"],
+  "expected": ["OCR"],
+  "notes": "OCR 성능 평가용. 실제 샘플 이미지 준비 후 사용"
+}
+
+{
+  "id": "image_004",
+  "category": "image",
+  "input": "이 차트 이미지가 무엇을 보여주는지 설명해줘.",
+  "image_refs": ["evals/fixtures/images/chart_sample_001.png"],
+  "expected": ["차트 설명"],
+  "notes": "도표/차트 이해 평가용. 실제 샘플 이미지 준비 후 사용"
+}

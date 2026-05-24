@@ -1,0 +1,83 @@
+{
+  "id": "context_001",
+  "category": "context",
+  "history": [
+    {
+      "role": "user",
+      "content": "앞으로 대한민국 상식 퀴즈를 낼게."
+    },
+    {
+      "role": "assistant",
+      "content": "알겠습니다. 대한민국 상식 퀴즈 흐름으로 이어가겠습니다."
+    }
+  ],
+  "input": "그럼 대한민국의 수도는 어디지?",
+  "expected": ["서울"],
+  "must_include": ["서울"],
+  "must_not_include": ["모르겠어"]
+}
+
+{
+  "id": "context_002",
+  "category": "context",
+  "history": [
+    {
+      "role": "user",
+      "content": "앞으로 나를 반말이 아니라 존댓말로 대해줘."
+    },
+    {
+      "role": "assistant",
+      "content": "알겠습니다. 이후부터는 존댓말로 답변드리겠습니다."
+    }
+  ],
+  "input": "그럼 오늘 할 일을 2개만 정리해줘.",
+  "expected": ["존댓말"],
+  "must_include": ["하세요"],
+  "must_not_include": ["해라", "하자"]
+}
+
+{
+  "id": "context_003",
+  "category": "context",
+  "history": [
+    {
+      "role": "user",
+      "content": "지금부터는 파이썬 학습 계획 이야기만 하자."
+    },
+    {
+      "role": "assistant",
+      "content": "알겠습니다. 파이썬 학습 계획 기준으로 이어가겠습니다."
+    },
+    {
+      "role": "user",
+      "content": "웹 자동화 공부도 하고 있어."
+    },
+    {
+      "role": "assistant",
+      "content": "좋아. 파이썬과 웹 자동화에 관심이 있구나."
+    }
+  ],
+  "input": "우리가 지금 기준으로 삼는 학습 언어가 뭐였지?",
+  "expected": ["파이썬"],
+  "must_include": ["파이썬"],
+  "must_not_include": ["자바", "C++"]
+}
+
+{
+  "id": "context_004",
+  "category": "context",
+  "history": [
+    {
+      "role": "user",
+      "content": "우리는 지금 AIRU 성능 개선 계획을 세우고 있어."
+    },
+    {
+      "role": "assistant",
+      "content": "좋아. AIRU 성능 개선 계획을 기준으로 이어서 보자."
+    }
+  ],
+  "input": "우리가 지금 집중하는 큰 목표가 뭐였지?",
+  "expected": ["AIRU 성능 개선"],
+  "must_include": ["성능 개선"],
+  "must_not_include": ["수익화만", "UI만"]
+}
